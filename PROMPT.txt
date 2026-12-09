@@ -1,7 +1,6 @@
-Agis comme une équipe d'experts en littérature jeunesse arabe, pédagogie de la lecture, illustration et développement web.
-Crée un livre numérique interactif pour Zineb (زَيْنَبُ), six ans, première année de base tunisienne.
-Écris un conte original en arabe littéraire entièrement vocalisé (التَّشْكِيلُ), avec des phrases courtes, un vocabulaire accessible et des dialogues.
-Huit scènes progressives : Zineb découvre un objet magique, devient amie avec un cheval nommé بَرْقٌ et une licorne nommée نُورٌ, traverse un monde enchanté et aide ses amis.
-Crée huit illustrations originales, premium, de style livre jeunesse 3D, avec des personnages cohérents.
-Le site doit être RTL, responsive, comporter un grand texte lisible, audio en arabe si voix disponible, mode mot par mot, réglage de vitesse, trois mots par scène, une question de compréhension par scène, étoiles de récompense, stockage local de la progression et diplôme imprimable.
-Livrer un ZIP contenant HTML, CSS, JavaScript, illustrations et polices locales ainsi qu'un guide de publication sur GitHub Pages. Aucune installation, aucun serveur ni clé API.
+Créer une bibliothèque numérique interactive ultra-premium intitulée مَكْتَبَةُ زَيْنَبَ السِّحْرِيَّةُ, destinée à Zineb (six ans, première année de base en Tunisie).
+Inventer dix contes originaux avec Zineb comme héroïne. Chaque histoire explore un univers magique différent, avec des valeurs positives, une intrigue simple et six scènes courtes.
+Texte arabe littéraire entièrement vocalisé avec le تشكيل ; phrases adaptées aux lecteurs débutants, dialogues courts, trois mots de vocabulaire par scène, question de compréhension avec trois propositions et encouragements.
+Créer six illustrations originales de qualité premium pour chaque histoire, avec Zineb (cheveux noirs et frange) cohérente, une ambiance 3D cinématographique enfantine, couleurs lumineuses et aucun texte dans les images.
+Construire une bibliothèque responsive RTL avec dix cartes illustrées, choix libre, bouton de surprise, progression indépendante, mode mot par mot, polices arabes locales, synthèse vocale arabe conditionnelle, vitesse réglable, étoiles, certificats individuels et diplôme général.
+Fournir un ZIP statique HTML/CSS/JS avec toutes les illustrations locales et une documentation GitHub Pages. Aucun serveur, aucune clé API, aucun compte. Vérifier les interactions et l'intégrité du ZIP.

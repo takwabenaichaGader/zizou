@@ -2,11 +2,22 @@
 const $ = id => document.getElementById(id);
 const digits = n => String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const blank = () => ({page:0,earned:[],read:[],started:false});
-let state = blank();
-try { const s=JSON.parse(localStorage.getItem("zineb-story-v1")); if(s&&Number.isInteger(s.page)&&s.page>=0&&s.page<STORY.length&&Array.isArray(s.earned)&&Array.isArray(s.read)) state={...blank(),...s,earned:[...new Set(s.earned.filter(n=>Number.isInteger(n)&&n>=0&&n<STORY.length))],read:[...new Set(s.read.filter(n=>Number.isInteger(n)&&n>=0&&n<STORY.length))]}; } catch {}
+const key="zineb-library-v1";
+const coverScene={moon:1,ocean:3,dragon:1,garden:5,train:2,snow:1,dino:2,books:1,desert:3,stars:5};
+let progress={};
+try {const saved=JSON.parse(localStorage.getItem(key)); if(saved&&typeof saved==="object")progress=saved;}catch{}
+let book=BOOKS[0], STORY=book.scenes, state=blank();
+function getProgress(b){
+ const s=progress[b.id], n=b.scenes.length;
+ if(!s||!Number.isInteger(s.page)||s.page<0||s.page>=n||!Array.isArray(s.earned)||!Array.isArray(s.read))return blank();
+ const clean=a=>[...new Set(a.filter(i=>Number.isInteger(i)&&i>=0&&i<n))];
+ return {...blank(),page:s.page,started:!!s.started,earned:clean(s.earned),read:clean(s.read)};
+}
+function completed(b){const s=getProgress(b);return s.earned.length===b.scenes.length&&s.read.length===b.scenes.length;}
+function selectBook(b){book=b;STORY=b.scenes;state=getProgress(b);openPage(state.page);}
 let wordMode=false, bigFont=false, speechToken=0, activeView="home";
 const supportsSpeech = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
-function save(){try{localStorage.setItem("zineb-story-v1",JSON.stringify(state))}catch{}}
+function save(){progress[book.id]=state;try{localStorage.setItem(key,JSON.stringify(progress))}catch{}}
 function stopSpeech(){speechToken++;if(supportsSpeech) window.speechSynthesis.cancel();$("listenBtn").classList.remove("playing");$("listenBtn").textContent="🔊 اِسْتَمِعِي";}
 function speechStatus(text){$("audioStatus").textContent=text;}
 function speak(text,whole=false){
@@ -41,9 +52,9 @@ function setView(view){
 }
 function openPage(i,scroll=true){
   if(i<0||i>=STORY.length)return;
-  state.page=i;state.started=true;save();setView("reader");
+  state.page=i;state.started=true;save();setView("reader");$("bookTitle").textContent=book.icon+" "+book.title;
   const s=STORY[i];$("pageLabel").textContent="الْمَشْهَدُ "+digits(i+1)+" مِنْ "+digits(STORY.length);$("sceneTitle").textContent=s.title;
-  $("sceneArt").style.backgroundImage="url('assets/scene-"+(i+1)+".webp')";$("sceneArt").setAttribute("aria-label",s.caption);$("artCaption").textContent=s.caption;
+  $("sceneArt").style.backgroundImage="url('assets/"+book.id+"-"+(i+1)+".webp')";$("sceneArt").setAttribute("aria-label",s.caption);$("artCaption").textContent=s.caption;
   renderText();refreshProgress();
   const read=state.read.includes(i);$("readDone").classList.toggle("done",read);$("readDone").textContent=read?"✓ أَحْسَنْتِ! قَرَأْتِ الْمَشْهَدَ":"✓ قَرَأْتُ بِصَوْتٍ عَالٍ";
   $("wordList").replaceChildren();s.words.forEach(w=>{const b=document.createElement("button");b.type="button";b.textContent=w;b.onclick=()=>speak(w);$("wordList").append(b);});
@@ -59,12 +70,40 @@ function answer(i,j,b){
   if(j===STORY[i].correct){state.earned.push(i);save();b.classList.add("correct");$("answers").querySelectorAll("button").forEach(x=>x.disabled=true);$("feedback").textContent="أَحْسَنْتِ يَا زَيْنَبُ! نَجْمَةٌ جَدِيدَةٌ ⭐";$("feedback").className="feedback good";refreshProgress();}
   else{b.classList.add("wrong");$("feedback").textContent="حَاوِلِي مَرَّةً أُخْرَى، أَنْتِ تَسْتَطِيعِينَ! 🌷";$("feedback").className="feedback retry";}
 }
-function home(){setView("home");$("resumeBtn").classList.toggle("hidden",!state.started);window.scrollTo(0,0);}
-function finish(){setView("finish");$("finalStars").textContent="★".repeat(state.earned.length)+"☆".repeat(STORY.length-state.earned.length);$("finalStars").style.color="#c78924";$("finalMessage").textContent="جَمَعْتِ "+digits(state.earned.length)+" مِنْ "+digits(STORY.length)+" نُجُومٍ، وَقَرَأْتِ "+digits(state.read.length)+" مِنْ "+digits(STORY.length)+" مَشَاهِدَ. "+(state.earned.length===8?"أَنْتِ بَطَلَةُ الْقِرَاءَةِ!":"وَاصِلِي التَّدَرُّبَ يَا بَطَلَتِي!");window.scrollTo(0,0);}
+function home(){
+ setView("home");$("bookCount").textContent=digits(BOOKS.length);
+ const total=BOOKS.reduce((n,b)=>n+getProgress(b).earned.length,0), max=BOOKS.reduce((n,b)=>n+b.scenes.length,0), done=BOOKS.filter(completed).length;
+ $("totalStars").textContent=digits(total)+" / "+digits(max);
+ $("totalCompleted").textContent=digits(done)+" / "+digits(BOOKS.length);
+ $("allDiploma").classList.toggle("hidden",done!==BOOKS.length);
+ $("bookGrid").replaceChildren();
+ BOOKS.forEach((b,i)=>{
+  const s=getProgress(b), n=b.scenes.length, card=document.createElement("button");card.type="button";card.className="book-card";card.style.setProperty("--book-tint",b.color);
+  const art=document.createElement("div");art.className="book-art";const img=document.createElement("img");img.src="assets/"+b.id+"-"+(coverScene[b.id]||1)+".webp";img.alt="";img.loading=i<4?"eager":"lazy";art.append(img);
+  const label=document.createElement("span");label.className="book-number";label.textContent=digits(i+1);art.append(label);
+  const content=document.createElement("div");content.className="book-content";
+  const tag=document.createElement("span");tag.className="book-tag";tag.textContent=b.icon+" "+b.tag;
+  const title=document.createElement("span");title.className="book-title";title.textContent=b.title;
+  const stars=document.createElement("span");stars.className="book-stars";stars.textContent="★".repeat(s.earned.length)+"☆".repeat(n-s.earned.length);
+  const foot=document.createElement("div");foot.className="book-foot";const cta=document.createElement("span");cta.className="book-cta";cta.textContent=completed(b)?"رَائِعٌ! ✓":s.started?"وَاصِلِي الْقِرَاءَةَ ←":"اِقْرَئِي الْقِصَّةَ ←";
+  const count=document.createElement("span");count.className="book-count";count.textContent=digits(s.read.length)+"/"+digits(n)+" 📖";
+  foot.append(cta,count);content.append(tag,title,stars,foot);card.append(art,content);card.onclick=()=>selectBook(b);$("bookGrid").append(card);
+ });
+ window.scrollTo(0,0);
+}
+function finish(all=false){
+ setView("finish");$("reviewBtn").classList.toggle("hidden",all);$("againBtn").classList.toggle("hidden",all);$("restartBtn").classList.toggle("hidden",all);
+ const n=STORY.length, done=completed(book);
+ $("certificateTitle").textContent=all?"أَحْسَنْتِ يَا زَيْنَبُ! أَتْمَمْتِ عَشْرَ حِكَايَاتٍ!":book.title;
+ $("finalStars").textContent=all?"★ ★ ★ ★ ★ ★ ★ ★ ★ ★":"★".repeat(state.earned.length)+"☆".repeat(n-state.earned.length);$("finalStars").style.color="#c78924";
+ $("finalMessage").textContent=all?"أَنْتِ بَطَلَةُ الْمَكْتَبَةِ السِّحْرِيَّةِ! جَمَعْتِ سِتِّينَ نَجْمَةً.":"جَمَعْتِ "+digits(state.earned.length)+" مِنْ "+digits(n)+" نُجُومٍ، وَقَرَأْتِ "+digits(state.read.length)+" مِنْ "+digits(n)+" مَشَاهِدَ. "+(done?"أَنْتِ بَطَلَةُ الْقِرَاءَةِ!":"وَاصِلِي التَّدَرُّبَ يَا بَطَلَتِي!");
+ window.scrollTo(0,0);
+}
 function askReset(){if(typeof $("confirmDialog").showModal==="function")$("confirmDialog").showModal();else if(confirm("هَلْ نَبْدَأُ مِنْ جَدِيدٍ؟"))reset();}
 function reset(){state=blank();save();openPage(0);}
-$("startBtn").onclick=()=>state.started?askReset():openPage(0);
-$("resumeBtn").onclick=()=>openPage(state.page);
+$("surpriseBtn").onclick=()=>{const pending=BOOKS.filter(b=>!completed(b));const choices=pending.length?pending:BOOKS;selectBook(choices[Math.floor(Math.random()*choices.length)]);};
+$("allDiploma").onclick=()=>finish(true);
+$("libraryBtn").onclick=home;
 $("homeBtn").onclick=home;$("restartBtn").onclick=askReset;
 $("cancelReset").onclick=()=>$("confirmDialog").close();
 $("confirmReset").onclick=()=>{$("confirmDialog").close();reset();};
