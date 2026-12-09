@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff4fb">
+<title>زَيْنَبُ وَمَمْلَكَةُ الْأَحْلَامِ</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script defer src="story.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#story">اِذْهَبِي إِلَى الْقِصَّةِ</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">✦</span><span>حِكَايَاتُ زَيْنَبَ<small>مَكْتَبَتِي الصَّغِيرَةُ</small></span></div>
+  <button id="homeBtn" class="quiet" type="button">🏠 الْبِدَايَةُ</button>
+  <button id="restartBtn" class="quiet hidden" type="button">↻ مِنْ جَدِيدٍ</button>
+</header>
+<main id="story">
+<section id="home" class="hero">
+  <div class="hero-art" role="img" aria-label="زَيْنَبُ فِي مَمْلَكَةٍ سِحْرِيَّةٍ"></div>
+  <div class="hero-copy">
+    <span class="eyebrow">✦ قِصَّةٌ لِلْقِرَاءَةِ الْجَهْرِيَّةِ ✦</span>
+    <h1>زَيْنَبُ وَمَمْلَكَةُ<br>الْأَحْلَامِ</h1>
+    <p>هَلْ أَنْتِ مُسْتَعِدَّةٌ يَا زَيْنَبُ؟<br>هَيَّا نَقْرَأُ وَنَلْعَبُ وَنَكْتَشِفُ عَالَمًا سِحْرِيًّا!</p>
+    <button class="primary big" id="startBtn" type="button">اِبْدَئِي الْمُغَامَرَةَ ✨</button>
+    <button class="quiet hidden" id="resumeBtn" type="button">وَاصِلِي قِصَّتَكِ ←</button>
+    <div class="hero-tags"><span>📖 ٨ مَشَاهِدَ</span><span>⭐ ٨ نُجُومٍ</span><span>🏆 شَهَادَةٌ</span></div>
+  </div>
+</section>
+<section id="reader" class="hidden" aria-label="الْقِصَّةُ">
+  <div class="progress-head"><div><span class="eyebrow" id="pageLabel"></span><h2 id="sceneTitle" tabindex="-1"></h2></div><div class="star-count" id="stars" aria-live="polite">⭐ ٠ / ٨</div></div>
+  <div class="progress-track" role="progressbar" aria-label="تَقَدُّمُ الْقِرَاءَةِ" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><div id="bar"></div></div>
+  <nav id="chapters" class="chapters" aria-label="مَشَاهِدُ الْقِصَّةِ"></nav>
+  <div class="reading-grid">
+    <figure class="illustration"><div id="sceneArt" class="scene-art" role="img"></div><figcaption id="artCaption"></figcaption></figure>
+    <article class="reading-card">
+      <div class="tools">
+        <button class="tool" id="listenBtn" type="button">🔊 اِسْتَمِعِي</button>
+        <button class="tool" id="wordMode" type="button" aria-pressed="false">👆 كَلِمَةً كَلِمَةً</button>
+        <button class="tool" id="fontBtn" type="button" aria-pressed="false">أَ+ تَكْبِيرُ الْخَطِّ</button>
+      </div>
+      <label class="speed">سُرْعَةُ الصَّوْتِ <select id="speed"><option value=".70">بَطِيئَةٌ</option><option value=".90" selected>هَادِئَةٌ</option><option value="1">عَادِيَّةٌ</option></select></label>
+      <p id="audioStatus" class="audio-status" role="status"></p>
+      <div id="text" class="story-text"></div>
+      <button id="readDone" type="button" class="read-done">✓ قَرَأْتُ بِصَوْتٍ عَالٍ</button>
+    </article>
+  </div>
+  <div class="activities">
+    <section class="activity words"><h3>🌸 كَلِمَاتِي الْجَدِيدَةُ</h3><p>اِقْرَئِي الْكَلِمَاتِ، ثُمَّ اِلْمَسِيهَا لِتَسْمَعِيهَا.</p><div id="wordList" class="word-list"></div></section>
+    <section class="activity quiz"><h3>🎯 هَلْ فَهِمْتِ الْقِصَّةَ؟</h3><p id="question" class="question"></p><div id="answers" class="answers"></div><p id="feedback" class="feedback" aria-live="polite"></p></section>
+  </div>
+  <nav class="bottom-nav" aria-label="التَّنَقُّلُ"><button id="prevBtn" class="quiet" type="button">→ السَّابِقُ</button><button id="nextBtn" class="primary" type="button">التَّالِي ←</button></nav>
+</section>
+<section id="finish" class="hidden finish">
+  <div class="certificate" id="certificate">
+    <div class="cert-symbol">🏆</div>
+    <div class="eyebrow">✦ شَهَادَةُ تَشْجِيعٍ ✦</div>
+    <h2>زَيْنَبُ، الْقَارِئَةُ الصَّغِيرَةُ</h2>
+    <p>أَحْسَنْتِ يَا زَيْنَبُ! أَنْهَيْتِ مُغَامَرَتَكِ فِي مَمْلَكَةِ الْأَحْلَامِ.</p>
+    <div id="finalStars" class="final-stars"></div>
+    <p id="finalMessage"></p>
+    <p class="cert-footer">بِالْقِرَاءَةِ نَكْتَشِفُ عَوَالِمَ جَدِيدَةً. 🌷</p>
+  </div>
+  <div class="finish-buttons"><button class="primary" id="printBtn" type="button">🖨️ اِطْبَعِي شَهَادَتَكِ</button><button class="quiet" id="reviewBtn" type="button">📖 رَاجِعِي الْقِصَّةَ</button><button class="quiet" id="againBtn" type="button">↻ مُغَامَرَةٌ جَدِيدَةٌ</button></div>
+</section>
+</main>
+<footer>صُنِعَ بِحُبٍّ لِزَيْنَبَ ♡</footer>
+<dialog id="confirmDialog"><h2>هَلْ نَبْدَأُ مِنْ جَدِيدٍ؟</h2><p>سَنَمْحُو النُّجُومَ الْقَدِيمَةَ وَنَلْعَبُ مَرَّةً أُخْرَى.</p><div class="finish-buttons"><button id="cancelReset" class="quiet">إِلْغَاءٌ</button><button id="confirmReset" class="primary">نَعَمْ</button></div></dialog>
+</body>
+</html>

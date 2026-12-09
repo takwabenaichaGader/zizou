@@ -1,0 +1,7 @@
+Agis comme une équipe d'experts en littérature jeunesse arabe, pédagogie de la lecture, illustration et développement web.
+Crée un livre numérique interactif pour Zineb (زَيْنَبُ), six ans, première année de base tunisienne.
+Écris un conte original en arabe littéraire entièrement vocalisé (التَّشْكِيلُ), avec des phrases courtes, un vocabulaire accessible et des dialogues.
+Huit scènes progressives : Zineb découvre un objet magique, devient amie avec un cheval nommé بَرْقٌ et une licorne nommée نُورٌ, traverse un monde enchanté et aide ses amis.
+Crée huit illustrations originales, premium, de style livre jeunesse 3D, avec des personnages cohérents.
+Le site doit être RTL, responsive, comporter un grand texte lisible, audio en arabe si voix disponible, mode mot par mot, réglage de vitesse, trois mots par scène, une question de compréhension par scène, étoiles de récompense, stockage local de la progression et diplôme imprimable.
+Livrer un ZIP contenant HTML, CSS, JavaScript, illustrations et polices locales ainsi qu'un guide de publication sur GitHub Pages. Aucune installation, aucun serveur ni clé API.
